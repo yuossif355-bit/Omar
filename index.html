@@ -1,174 +1,251 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>لأخويا عمر</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: Cairo, Tahoma, sans-serif;
-      color: #eef4ff;
-      background: radial-gradient(ellipse at 50% 0%, #16335f 0%, #081226 45%, #02050d 100%) fixed #02050d;
-      overflow-x: hidden;
-    }
-    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    main { position: relative; z-index: 1; max-width: 460px; margin: auto; padding: 0 18px 40px; text-align: center; }
-    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-    .top { color: #ffd46b; font-weight: 700; font-size: 1.1rem; }
-    #name { width: 100%; height: 240px; position: relative; }
-    #name canvas { position: absolute; }
-    .sub { font-size: 1.3rem; font-weight: 900; line-height: 2; }
-    button {
-      margin-top: 30px;
-      width: 100%;
-      padding: 16px;
-      font: 900 1.2rem Cairo, Tahoma, sans-serif;
-      color: #1a1000;
-      background: linear-gradient(100deg, #ffb800, #ffe9a3, #ffb800);
-      background-size: 200% 100%;
-      border: 0;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 0 30px rgba(255, 190, 40, .55);
-      animation: shine 2.5s linear infinite;
-    }
-    @keyframes shine { to { background-position: -200% 0; } }
-    #msg { display: none; padding-top: 40px; }
-    h2 { font-family: "Reem Kufi", Cairo, sans-serif; font-size: 2.2rem; color: #ffd46b; margin-bottom: 20px; }
-    .box {
-      margin-bottom: 16px;
-      padding: 22px 18px;
-      font-size: 1.12rem;
-      line-height: 2.1;
-      background: rgba(255, 255, 255, .07);
-      border: 1px solid rgba(255, 212, 107, .35);
-      border-radius: 22px;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity .8s, transform .8s;
-    }
-    .box.show { opacity: 1; transform: none; }
-    .box b { display: block; color: #ffd46b; font-size: 1.25rem; }
-    @media (prefers-reduced-motion: reduce) { button { animation: none; } .box { transition: none; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لأخويا عمر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #04020f; }
+body { font-family: Cairo, Tahoma, sans-serif; color: #fff; overflow-x: hidden; min-height: 100vh; -webkit-tap-highlight-color: transparent; }
+.aurora { position: fixed; inset: -30%; z-index: 0; filter: blur(70px); opacity: .55;
+  background: radial-gradient(circle at 25% 30%, #5b1fd1 0, transparent 35%),
+              radial-gradient(circle at 75% 35%, #0077ff 0, transparent 32%),
+              radial-gradient(circle at 50% 80%, #c2185b 0, transparent 34%);
+  animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: rotate(25deg) scale(1.15); } }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+main { position: relative; z-index: 2; max-width: 460px; margin: auto; padding: 0 18px; text-align: center; }
+.screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.gold { background: linear-gradient(100deg, #c98b00, #ffe9a3, #ffbf1f, #fff6d5, #c98b00); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 4s linear infinite; }
+.gold .e { color: #fff; }
+@keyframes shine { to { background-position: -250% 0; } }
+button { font-family: inherit; cursor: pointer; border: 0; }
+.btn { width: 100%; padding: 16px; font-size: 1.2rem; font-weight: 900; color: #1c1000; border-radius: 999px;
+  background: linear-gradient(100deg, #ffb300, #ffeaa0, #ffb300); background-size: 200% 100%;
+  box-shadow: 0 0 35px rgba(255,185,30,.6); animation: shine 2.5s linear infinite; }
+.gift { font-size: 7rem; animation: shake 1.6s ease-in-out infinite; margin: 20px 0 35px; filter: drop-shadow(0 0 30px #ffbf1f); }
+@keyframes shake { 0%,60%,100% { transform: none; } 65%,75%,85% { transform: rotate(-12deg) scale(1.1); } 70%,80%,90% { transform: rotate(12deg) scale(1.1); } }
+#count { font-size: 11rem; font-weight: 900; }
+#count.pop { animation: pop .8s ease-out; }
+@keyframes pop { from { transform: scale(2.5); opacity: 0; } 40% { opacity: 1; } to { transform: scale(.8); } }
+#countScreen, #show { display: none; }
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 8vh 0 6vh; }
+.hero h2 { font-size: 1.4rem; font-weight: 900; }
+.hero p { font-size: 1.25rem; font-weight: 700; line-height: 2; text-shadow: 0 2px 12px #000; }
+.hint { font-size: .95rem; opacity: .75; animation: bounce 1.4s infinite; }
+@keyframes bounce { 50% { transform: translateY(8px); } }
+h3 { font-family: "Reem Kufi", Cairo, sans-serif; font-size: 2rem; margin: 30px 0 18px; }
+.cards { display: grid; gap: 16px; perspective: 1000px; }
+.flip { background: none; color: inherit; height: 170px; position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.4,.5,1); }
+.flip.on { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
+  border-radius: 24px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid rgba(255,215,110,.5); }
+.front { background: linear-gradient(145deg, rgba(91,31,209,.55), rgba(10,8,35,.85)); font-size: 1.3rem; font-weight: 900; }
+.front span { font-size: 2.8rem; }
+.back { background: linear-gradient(145deg, #ffcf4d, #fff0b8); color: #2a1700; transform: rotateY(180deg); font-size: 1.1rem; font-weight: 700; line-height: 1.9; }
+.medal { position: relative; width: 250px; height: 250px; margin: 50px auto 20px; display: grid; place-items: center; }
+.medal::before { content: ""; position: absolute; inset: -20px; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,200,60,.45) 0 8deg, transparent 8deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%); mask: radial-gradient(circle, #000 35%, transparent 70%);
+  animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.disc { position: relative; width: 180px; height: 180px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #3a2200; font-weight: 900; background: radial-gradient(circle at 35% 30%, #fff6c9, #ffc22e 55%, #a86b00);
+  border: 6px double #7a4d00; box-shadow: 0 0 50px rgba(255,190,40,.7); }
+.disc span { font-size: 2.6rem; }
+.letter { margin: 20px 0; padding: 24px 18px; min-height: 260px; border-radius: 24px; font-size: 1.15rem; line-height: 2.2; white-space: pre-wrap;
+  background: rgba(8,6,30,.7); border: 1px solid rgba(255,215,110,.4); }
+.end { padding-bottom: 50px; }
+.sound { position: fixed; top: 12px; left: 12px; z-index: 5; width: 46px; height: 46px; border-radius: 50%; font-size: 1.3rem;
+  background: rgba(255,255,255,.12); color: #fff; display: none; }
+@media (prefers-reduced-motion: reduce) { .aurora, .gift, .gold, .btn, .medal::before, .hint { animation: none; } }
+</style>
 </head>
 <body>
-  <canvas id="sky"></canvas>
-  <main>
-    <section class="hero" id="hero">
-      <p class="top">👑 لأغلى حد على قلبي 👑</p>
-      <div id="name" role="img" aria-label="عمر"><canvas id="dots"></canvas></div>
-      <p class="sub">أخويا.. وسندي.. وحتة من قلبي 💙</p>
-      <button id="open">دوس هنا يا غالي 🎁</button>
+<div class="aurora"></div>
+<canvas id="fx"></canvas>
+<button class="sound" id="sound" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+<main>
+  <section class="screen" id="gate">
+    <h1 class="gold" style="font-size:1.8rem">فيه هدية مستنياك <span class="e">👀</span></h1>
+    <div class="gift">🎁</div>
+    <button class="btn" id="open">دوس هنا يا غالي</button>
+  </section>
+
+  <section class="screen" id="countScreen"><div id="count" class="gold">3</div></section>
+
+  <div id="show">
+    <section class="hero">
+      <h2 class="gold"><span class="e">👑</span> لأجدع أخ في الدنيا <span class="e">👑</span></h2>
+      <div>
+        <p>أخويا.. وسندي.. وحتة من قلبي 💙</p>
+        <div class="hint">انزل تحت ⬇️</div>
+      </div>
     </section>
 
-    <section id="msg">
-      <h2>يا عمر يا أخويا 💙</h2>
-      <div class="box"><b>أنت مش مجرد أخ 🤝</b>أنت صاحبي وضهري، والحد اللي وجوده لوحده بيطمني.</div>
-      <div class="box"><b>السند الحقيقي 💪</b>الدنيا ممكن تتقلب، بس طول ما إنت جنبي أنا مش شايل هم.</div>
-      <div class="box"><b>دعوة من قلبي 🤲</b>ربنا يفرح قلبك، ويكتبلك النجاح في كل خطوة، ويبعد عنك كل شر.</div>
-      <div class="box"><b>ووعد مني 🔒</b>هفضل في ضهرك العمر كله، في الحلوة قبل المُرة.</div>
-      <div class="box"><b>بحبك يا أخويا ❤️</b>ربنا يخليك ليا وما يحرمنيش منك أبداً.</div>
-      <button id="again">ولّع السما تاني 🎆</button>
-    </section>
-  </main>
+    <h3 class="gold">دوس على كل كارت <span class="e">✨</span></h3>
+    <div class="cards">
+      <button class="flip"><span class="face front"><span>🤝</span>إنت بالنسبالي إيه؟</span><span class="face back">صاحبي وضهري، والحد اللي وجوده لوحده بيطمني.</span></button>
+      <button class="flip"><span class="face front"><span>💪</span>السند</span><span class="face back">الدنيا ممكن تتقلب، بس طول ما إنت جنبي مش شايل هم.</span></button>
+      <button class="flip"><span class="face front"><span>🤲</span>دعوتي ليك</span><span class="face back">ربنا يفرح قلبك، ويكتبلك النجاح، ويبعد عنك كل شر.</span></button>
+      <button class="flip"><span class="face front"><span>🔒</span>وعد مني</span><span class="face back">هفضل في ضهرك العمر كله، في الحلوة قبل المُرة.</span></button>
+    </div>
 
-  <script>
-    var sky = document.getElementById("sky"), sx = sky.getContext("2d");
-    var dots = document.getElementById("dots"), dx = dots.getContext("2d");
-    var holder = document.getElementById("name");
-    var W, H, stars = [], sparks = [], parts = [], start;
-    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    <div class="medal"><div class="disc"><span>🏆</span>وسام<br>أحسن أخ</div></div>
 
-    function size(c, ctx, w, h) {
-      c.width = w * ratio; c.height = h * ratio;
-      c.style.width = w + "px"; c.style.height = h + "px";
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    <h3 class="gold">رسالة من قلبي <span class="e">💌</span></h3>
+    <div class="letter" id="letter"></div>
+    <div class="end">
+      <button class="btn" id="again">ولّع السما 🎆</button>
+      <p style="margin-top:14px;opacity:.7">ودوس في أي حتة في الشاشة 😉</p>
+    </div>
+  </div>
+</main>
+
+<script>
+var cv = document.getElementById("fx"), c = cv.getContext("2d");
+var W, H, ratio = Math.min(window.devicePixelRatio || 1, 2);
+var parts = [], sparks = [], rockets = [], shapes = [], shape = 0, live = false;
+function $(id) { return document.getElementById(id); }
+
+function makeShape(text, size) {
+  var off = document.createElement("canvas"); off.width = W; off.height = H;
+  var o = off.getContext("2d");
+  o.textAlign = "center"; o.textBaseline = "middle"; o.direction = "rtl";
+  o.font = "700 " + size + "px 'Reem Kufi', Tahoma, sans-serif";
+  if (text === "heart") {
+    var s = Math.min(W, 460) / 44;
+    o.beginPath();
+    for (var t = 0; t < 6.3; t += .05) {
+      var x = 16 * Math.pow(Math.sin(t), 3), y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+      o.lineTo(W / 2 + x * s, H * .44 - y * s);
     }
+    o.fill();
+  } else o.fillText(text, W / 2, H * .43);
+  var d = o.getImageData(0, 0, W, H).data, pts = [];
+  for (var py = 0; py < H; py += 5)
+    for (var px = 0; px < W; px += 5)
+      if (d[(py * W + px) * 4 + 3] > 128) pts.push([px, py]);
+  return pts;
+}
 
-    function setup() {
-      W = innerWidth; H = innerHeight;
-      size(sky, sx, W, H);
-      stars = [];
-      for (var i = 0; i < 110; i++) stars.push([Math.random() * W, Math.random() * H, Math.random() * 1.6 + .3, Math.random() * 6]);
-      var w = holder.clientWidth, h = holder.clientHeight;
-      if (!w) return;
-      size(dots, dx, w, h);
-      var off = document.createElement("canvas");
-      off.width = w; off.height = h;
-      var o = off.getContext("2d");
-      o.font = "700 " + Math.min(w * .5, 180) + "px 'Reem Kufi', Tahoma, sans-serif";
-      o.textAlign = "center"; o.textBaseline = "middle"; o.direction = "rtl";
-      o.fillText("عمر", w / 2, h / 2);
-      var data = o.getImageData(0, 0, w, h).data;
-      parts = [];
-      for (var y = 0; y < h; y += 4)
-        for (var x = 0; x < w; x += 4)
-          if (data[(y * w + x) * 4 + 3] > 128)
-            parts.push({ x: Math.random() * w, y: Math.random() * h, tx: x, ty: y, c: Math.random() < .75 ? "#ffd46b" : "#fff4cf" });
-    }
+function resize() {
+  W = innerWidth; H = innerHeight;
+  cv.width = W * ratio; cv.height = H * ratio; c.setTransform(ratio, 0, 0, ratio, 0, 0);
+  var base = Math.min(W, 460);
+  shapes = [makeShape("عمر", base * .46), makeShape("heart", 10), makeShape("أخويا", base * .3)];
+}
 
-    function burst(x, y) {
-      var hue = Math.random() * 360;
-      for (var i = 0; i < 70; i++) {
-        var a = Math.random() * Math.PI * 2, s = Math.random() * 4 + 1;
-        sparks.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: "hsl(" + hue + ",100%,65%)" });
-      }
-    }
+function target(i) {
+  shape = i % shapes.length;
+  var pts = shapes[shape];
+  while (parts.length < pts.length) parts.push({ x: Math.random() * W, y: Math.random() * H });
+  parts.length = pts.length;
+  parts.forEach(function (p, k) {
+    p.tx = pts[k][0]; p.ty = pts[k][1];
+    p.col = shape === 1 ? "#ff4f86" : (Math.random() < .7 ? "#ffcb45" : "#fff3c4");
+  });
+}
 
-    function fireworks() {
-      for (var i = 0; i < 7; i++)
-        setTimeout(function () { burst(W * (.15 + Math.random() * .7), H * (.1 + Math.random() * .45)); }, i * 380);
-    }
+function burst(x, y) {
+  var hue = Math.random() * 360, heart = Math.random() < .3;
+  for (var i = 0; i < 90; i++) {
+    var a = i / 90 * Math.PI * 2, vx, vy;
+    if (heart) { vx = 16 * Math.pow(Math.sin(a), 3) / 4; vy = -(13 * Math.cos(a) - 5 * Math.cos(2*a) - 2 * Math.cos(3*a) - Math.cos(4*a)) / 4; }
+    else { var s = Math.random() * 5 + 1; vx = Math.cos(a) * s; vy = Math.sin(a) * s; }
+    sparks.push({ x: x, y: y, vx: vx, vy: vy, life: 1, col: "hsl(" + (hue + Math.random() * 40) + ",100%,65%)" });
+  }
+}
+function rocket(x) {
+  rockets.push({ x: x || W * (.15 + Math.random() * .7), y: H, top: H * (.12 + Math.random() * .35) });
+}
+function fireworks(n) { for (var i = 0; i < n; i++) setTimeout(rocket, i * 260); }
 
-    function frame(t) {
-      sx.clearRect(0, 0, W, H);
-      stars.forEach(function (s) {
-        sx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t / 900 + s[3]));
-        sx.fillStyle = "#fff";
-        sx.beginPath(); sx.arc(s[0], s[1], s[2], 0, 7); sx.fill();
-      });
-      sparks = sparks.filter(function (p) { return p.life > 0; });
-      sparks.forEach(function (p) {
-        p.x += p.vx; p.y += p.vy; p.vy += .05; p.vx *= .98; p.life -= .014;
-        sx.globalAlpha = Math.max(p.life, 0);
-        sx.fillStyle = p.c;
-        sx.beginPath(); sx.arc(p.x, p.y, 2.4, 0, 7); sx.fill();
-      });
-      sx.globalAlpha = 1;
-      dx.clearRect(0, 0, holder.clientWidth, holder.clientHeight);
-      parts.forEach(function (p) {
-        p.x += (p.tx - p.x) * .05; p.y += (p.ty - p.y) * .05;
-        dx.fillStyle = p.c;
-        dx.fillRect(p.x + Math.sin(t / 400 + p.ty) * .7, p.y, 3, 3);
-      });
-      requestAnimationFrame(frame);
-    }
+function dot(x, y, r, col, a) { c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
 
-    document.getElementById("open").addEventListener("click", function () {
-      document.getElementById("hero").style.display = "none";
-      document.getElementById("msg").style.display = "block";
-      scrollTo(0, 0);
-      fireworks();
-      document.querySelectorAll(".box").forEach(function (b, i) {
-        setTimeout(function () { b.classList.add("show"); }, 500 + i * 900);
-      });
-    });
-    document.getElementById("again").addEventListener("click", fireworks);
+function frame(t) {
+  c.clearRect(0, 0, W, H);
+  var fade = Math.max(0, 1 - scrollY / (H * .55));
+  if (live && fade > 0) parts.forEach(function (p) {
+    p.x += (p.tx - p.x) * .07; p.y += (p.ty - p.y) * .07;
+    dot(p.x + Math.sin(t / 300 + p.ty) * .8, p.y, 2.1, p.col, fade);
+  });
+  rockets = rockets.filter(function (r) {
+    r.y -= 9;
+    for (var i = 0; i < 6; i++) dot(r.x, r.y + i * 7, 2.6 - i * .35, "#ffe08a", 1 - i / 6);
+    if (r.y > r.top) return true;
+    burst(r.x, r.y); return false;
+  });
+  sparks = sparks.filter(function (p) {
+    p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .975; p.vy *= .975; p.life -= .013;
+    if (p.life <= 0) return false;
+    dot(p.x, p.y, 2.3, p.col, p.life); dot(p.x - p.vx * 2, p.y - p.vy * 2, 1.4, p.col, p.life * .5);
+    return true;
+  });
+  c.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
 
-    function go() {
-      if (start) return;
-      start = true;
-      setup();
-      requestAnimationFrame(frame);
-      var last = innerWidth;
-      addEventListener("resize", function () { if (innerWidth !== last) { last = innerWidth; setup(); } });
-    }
-    if (document.fonts) document.fonts.load("700 100px 'Reem Kufi'", "عمر").then(go, go);
-    setTimeout(go, 1500);
-  </script>
+var audio, muted = false;
+function note(f, when, len) {
+  var o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + when;
+  o.type = "triangle"; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.09, at + .03); g.gain.exponentialRampToValueAtTime(.0001, at + len);
+  o.connect(g); g.connect(audio.destination); o.start(at); o.stop(at + len);
+}
+function loop() {
+  var chords = [[262,330,392,523],[220,262,330,440],[175,220,262,349],[196,247,294,392]];
+  chords.forEach(function (ch, i) { [0,1,2,3,2,1].forEach(function (n, j) { note(ch[n] * 2, i * 1.5 + j * .25, .6); }); });
+  setTimeout(loop, 6000);
+}
+
+var typed = false;
+function type() {
+  if (typed) return; typed = true;
+  var msg = Array.from("يا عمر يا أخويا،\nيمكن مش بقولهالك كتير، بس إنت من أغلى الناس على قلبي.\n\nفرحتك فرحتي، وزعلك بيزعلني قبلك.\n\nربنا يخليك ليا، ويديم ضحكتك، وما يحرمنيش منك أبداً ❤️"), i = 0;
+  var t = setInterval(function () { $("letter").textContent += msg[i++]; if (i >= msg.length) clearInterval(t); }, 45);
+}
+
+function reveal() {
+  $("countScreen").style.display = "none";
+  $("show").style.display = "block";
+  scrollTo(0, 0);
+  live = true; target(0); fireworks(9);
+  var i = 0;
+  setInterval(function () { target(++i); }, 4000);
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) type(); }).observe($("letter"));
+}
+
+$("open").addEventListener("click", function () {
+  var A = window.AudioContext || window.webkitAudioContext;
+  if (A) { audio = new A(); loop(); $("sound").style.display = "block"; }
+  $("gate").style.display = "none";
+  $("countScreen").style.display = "flex";
+  resize();
+  var n = 3, el = $("count");
+  (function tick() {
+    if (!n) return reveal();
+    el.textContent = n--; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+    setTimeout(tick, 800);
+  })();
+});
+$("sound").addEventListener("click", function () {
+  muted = !muted; muted ? audio.suspend() : audio.resume(); this.textContent = muted ? "🔇" : "🔊";
+});
+document.querySelectorAll(".flip").forEach(function (b) {
+  b.addEventListener("click", function () { b.classList.toggle("on"); if (b.classList.contains("on")) { var r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); } });
+});
+$("again").addEventListener("click", function () { fireworks(12); });
+document.addEventListener("click", function (e) { if (live && !e.target.closest("button")) burst(e.clientX, e.clientY); });
+
+var lastW = innerWidth;
+addEventListener("resize", function () { if (live && innerWidth !== lastW) { lastW = innerWidth; resize(); target(shape); } });
+resize();
+if (document.fonts) document.fonts.load("700 100px 'Reem Kufi'", "عمر أخويا");
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>
